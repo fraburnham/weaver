@@ -15,7 +15,7 @@ defmodule Weaver.Api.OpenAI do
   @base_uri "https://bedrock-mantle.us-east-1.api.aws/openai"
 
   @impl true
-  def start_link(), do: :ignore
+  def start_link(_), do: :ignore
 
   @impl true
   def chat(context) do

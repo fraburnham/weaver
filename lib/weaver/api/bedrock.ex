@@ -11,12 +11,10 @@ defmodule Weaver.Api.Bedrock do
 
   @behaviour Weaver.Api
 
-  def start_link(),
+  def start_link(_),
     do:
-      DynamicSupervisor.start_child(
-        Weaver.DynamicSupervisor,
-        {Weaver.Api.Bedrock.Request,
-         struct!(Weaver.Api.Bedrock.Request, Application.get_env(:weaver, :bedrock))}
+      Weaver.Api.Bedrock.Request.start_link(
+        struct!(Weaver.Api.Bedrock.Request, Application.get_env(:weaver, :bedrock))
       )
 
   def get_message_translator(updater) do
@@ -102,7 +100,7 @@ defmodule Weaver.Api.BedrockMock do
 
   @behaviour Weaver.Api
 
-  def start_link(), do: :ignore
+  def start_link(_), do: :ignore
 
   def chat(req = %{messages: messages}) do
     tool_call_encoder = Weaver.Api.Bedrock.get_message_translator(&Jason.encode!/1)
