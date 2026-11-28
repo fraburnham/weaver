@@ -32,3 +32,4 @@ weaver-*.tar
 \#*#
 priv/
 
+.env
