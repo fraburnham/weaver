@@ -9,8 +9,8 @@ fi
 TOOLDIR="$(dirname -- "${BASH_SOURCE[0]}")"
 
 pushd "$TOOLDIR"
-git submodule update --init
-pushd "$TOOLDIR/firecrawl"
+# git submodule update --init
+# pushd "$TOOLDIR/firecrawl"
 
 if [[ ! -f ".env" ]]; then
   cat >.env <<'EOF'
