@@ -1,0 +1,26 @@
+# syntax=docker/sandbox-kit:3
+# https://github.com/docker/sandbox-kit-spec/blob/main/docs/spec/SPEC-v3.md
+schemaVersion: "3"
+kind: workload
+displayName: Weaver
+description: WEAVER!
+
+args:
+  elixir_version:
+    default: "1.20.4"
+    buildArg: ELIXIR_VERSION
+  persona:
+    required: true
+    env: WEAVER_PERSONA
+
+provides: ["weaver@0.0.1"]
+
+capabilities:
+  - type: com.docker.sandbox/sbx@1
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          - auth.openai.com:443
+          - chatgpt.com:443
+          - repo.hex.pm:443
