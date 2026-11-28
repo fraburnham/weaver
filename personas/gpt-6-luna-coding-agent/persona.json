@@ -1,0 +1,15 @@
+{
+    "model": "gpt-6-luna",
+    "api": "Weaver.Api.Codex",
+    "tools": [
+        "store-memory",
+        "search-memory",
+        "get-memory",
+        "read-file",
+        "write-file",
+        "add-new-lines-to-file",
+        "shell-command",
+        "web-search",
+        "web-fetch"
+    ]
+}
